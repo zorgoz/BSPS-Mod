@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
+  "author": "zorgoz",
+  "description": "Plays the currently displayed Solo song list in order or shuffled.",
+  "gameVersion": "1.46.0",
+  "id": "PlayStream",
+  "name": "PlayStream",
+  "version": "0.9",
+  "dependsOn": {
+    "BSIPA": "^4.3.7"
+  },
+  "misc": {
+    "plugin-hint": "PlayStream.Plugin"
+  }
+}
