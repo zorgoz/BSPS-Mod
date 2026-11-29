@@ -61,6 +61,10 @@ dotnet run --project .\Tests\PlayStream.RegressionTests.csproj -c Release
 
 UI positioning and interaction require an in-game VR smoke test on a real Beat Saber 1.46.0 client; compilation alone cannot verify controller-button hit testing or menu dimensions.
 
-## Development
+## Disclaimer and development
 
-This is an unofficial community mod and is not affiliated with Beat Games. Use with an isolated Beat Saber instance and back up the game directory before modifying its plugins.
+This is an unofficial community mod, not affiliated with or endorsed by Beat Saber or its developers. It was developed iteratively with GitHub Copilot assistance, using C# and the .NET SDK, inspection of Beat Saber 1.46.0 managed assemblies with ILSpy, focused checks, logs, and player feedback. It uses BSIPA and Harmony; those projects and Beat Saber remain subject to their own licenses.
+
+The mod is provided as-is, without warranty. Back up your game and profile data before installing or updating it.
+
+The source in this repository is licensed under the [MIT License](LICENSE).
