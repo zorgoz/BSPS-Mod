@@ -1,4 +1,7 @@
 using System;
+using System.IO;
+using System.Text.Json;
+using System.Text.RegularExpressions;
 using PlayStream;
 
 internal static class Program
@@ -57,6 +60,7 @@ internal static class Program
             PlayStreamReadiness.Continue(false, true) == PlayStreamContinuation.Stay);
         Check("queue return with no initial song selection leaves controls usable",
             PlayStreamReadiness.ButtonsEnabled(3, false));
+        CheckManifestSemVer();
         Console.WriteLine("PlayStream readiness regressions passed.");
         return 0;
     }
@@ -65,5 +69,14 @@ internal static class Program
     {
         if (!condition)
             throw new InvalidOperationException(name);
+    }
+
+    private static void CheckManifestSemVer()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "manifest.json");
+        using var document = JsonDocument.Parse(File.ReadAllText(path));
+        var version = document.RootElement.GetProperty("version").GetString();
+        Check("manifest version has three required SemVer numeric components",
+            Regex.IsMatch(version ?? string.Empty, @"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$"));
     }
 }
